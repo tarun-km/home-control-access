@@ -1,0 +1,397 @@
+# Home Control Access: large-button scanning dashboard (v1 blueprint).
+#
+# Use: Settings > Dashboards > Add dashboard > "New dashboard from scratch",
+# give it the URL path "home-control-access", open it, then
+# menu (three dots) > Edit dashboard > three dots > Raw configuration editor,
+# and paste this file. See ../SETUP.md.
+#
+# Design rules for switch, eye-gaze and single-button scanning:
+#   * Each screen has at most 6 buttons, so a scan cycle stays short.
+#   * Every button does one thing. Hold and double-tap are turned off, so a
+#     long dwell or a double activation cannot fire something by accident.
+#   * Every screen has a Back button in the same place.
+#   * Door unlock needs a confirmation step.
+
+title: Home Control Access
+views:
+  # ---------- Home: five big entries ----------
+  - title: Home
+    path: home
+    icon: mdi:home
+    cards:
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: Lights
+            icon: mdi:lightbulb-group
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/lights
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Fan
+            icon: mdi:fan
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/fan
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: TV
+            icon: mdi:television
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/tv
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Door
+            icon: mdi:door
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/door
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Routines
+            icon: mdi:home-switch
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/routines
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+
+  # ---------- Lights ----------
+  - title: Lights
+    path: lights
+    icon: mdi:lightbulb-group
+    cards:
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: Living room
+            entity: light.living_room
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: light.toggle
+              target:
+                entity_id: light.living_room
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Bedroom
+            entity: light.bedroom
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: light.toggle
+              target:
+                entity_id: light.bedroom
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: All lights off
+            icon: mdi:lightbulb-off
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.lights_all_off
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Night mode
+            icon: mdi:weather-night
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.night_mode
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Back
+            icon: mdi:arrow-left-circle
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/home
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+
+  # ---------- Fan ----------
+  - title: Fan
+    path: fan
+    icon: mdi:fan
+    cards:
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: Fan on or off
+            entity: fan.bedroom_fan
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.fan_toggle
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Low
+            icon: mdi:fan-speed-1
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.fan_low
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: High
+            icon: mdi:fan-speed-3
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.fan_high
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Back
+            icon: mdi:arrow-left-circle
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/home
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+
+  # ---------- TV (IR) ----------
+  - title: TV
+    path: tv
+    icon: mdi:television
+    cards:
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: TV power
+            icon: mdi:power
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_power
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Volume up
+            icon: mdi:volume-plus
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_volume_up
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Volume down
+            icon: mdi:volume-minus
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_volume_down
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Mute
+            icon: mdi:volume-off
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_mute
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: HDMI 1
+            icon: mdi:video-input-hdmi
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_hdmi1
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Back
+            icon: mdi:arrow-left-circle
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/home
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+
+  # ---------- Door ----------
+  - title: Door
+    path: door
+    icon: mdi:door
+    cards:
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: Lock front door
+            icon: mdi:lock
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.door_lock
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Unlock front door
+            icon: mdi:lock-open-variant
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: lock.unlock
+              target:
+                entity_id: lock.front_door
+              confirmation:
+                text: Unlock the front door now?
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Back
+            icon: mdi:arrow-left-circle
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/home
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+
+  # ---------- Routines ----------
+  - title: Routines
+    path: routines
+    icon: mdi:home-switch
+    cards:
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: Leave home
+            icon: mdi:exit-run
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.leave_home
+              confirmation:
+                text: Turn off lights and fan, and lock the front door?
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Night mode
+            icon: mdi:weather-night
+            icon_height: 90px
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.night_mode
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+          - type: button
+            name: Back
+            icon: mdi:arrow-left-circle
+            icon_height: 90px
+            tap_action:
+              action: navigate
+              navigation_path: /home-control-access/home
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none

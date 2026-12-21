@@ -1,0 +1,143 @@
+# Home Control Access: scripts and safe routines.
+#
+# Load with configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages
+#
+# The entity IDs below (light.living_room, fan.bedroom_fan, lock.front_door,
+# remote.broadlink_ir, ...) are EXAMPLES. Rename them to match your devices,
+# or follow docs/SETUP.md. Remote commands ("power", "volume_up", ...) must be
+# learned from your own TV remote first.
+
+script:
+  # ---- Fan ----
+  fan_toggle:
+    alias: Fan on or off
+    sequence:
+      - action: fan.toggle
+        target:
+          entity_id: fan.bedroom_fan
+
+  fan_low:
+    alias: Fan low
+    sequence:
+      - action: fan.set_percentage
+        target:
+          entity_id: fan.bedroom_fan
+        data:
+          percentage: 33
+
+  fan_high:
+    alias: Fan high
+    sequence:
+      - action: fan.set_percentage
+        target:
+          entity_id: fan.bedroom_fan
+        data:
+          percentage: 100
+
+  # ---- TV through an IR blaster (Broadlink) ----
+  # Each script sends one learned IR command. Commands are only sent, never
+  # toggled by state, so a missed press cannot leave the TV in an unknown state.
+  tv_power:
+    alias: TV power
+    sequence:
+      - action: remote.send_command
+        target:
+          entity_id: remote.broadlink_ir
+        data:
+          device: tv
+          command: power
+
+  tv_volume_up:
+    alias: TV volume up
+    sequence:
+      - action: remote.send_command
+        target:
+          entity_id: remote.broadlink_ir
+        data:
+          device: tv
+          command: volume_up
+
+  tv_volume_down:
+    alias: TV volume down
+    sequence:
+      - action: remote.send_command
+        target:
+          entity_id: remote.broadlink_ir
+        data:
+          device: tv
+          command: volume_down
+
+  tv_mute:
+    alias: TV mute
+    sequence:
+      - action: remote.send_command
+        target:
+          entity_id: remote.broadlink_ir
+        data:
+          device: tv
+          command: mute
+
+  tv_hdmi1:
+    alias: TV input HDMI 1
+    sequence:
+      - action: remote.send_command
+        target:
+          entity_id: remote.broadlink_ir
+        data:
+          device: tv
+          command: hdmi1
+
+  # ---- Lights ----
+  lights_all_off:
+    alias: All lights off
+    sequence:
+      - action: light.turn_off
+        target:
+          entity_id:
+            - light.living_room
+            - light.bedroom
+
+  night_mode:
+    alias: Night mode (dim lights, fan off)
+    sequence:
+      - action: light.turn_on
+        target:
+          entity_id:
+            - light.living_room
+            - light.bedroom
+        data:
+          brightness_pct: 20
+      - action: fan.turn_off
+        target:
+          entity_id: fan.bedroom_fan
+
+  # ---- Safe routines ----
+  # Leave home: only actions that are safe to run without a second look.
+  # It does NOT unlock anything, and it does NOT press the TV power button,
+  # because a power toggle sent when the TV is already off would switch it on.
+  leave_home:
+    alias: Leave home (lights off, fan off, lock front door)
+    sequence:
+      - action: light.turn_off
+        target:
+          entity_id:
+            - light.living_room
+            - light.bedroom
+      - action: fan.turn_off
+        target:
+          entity_id: fan.bedroom_fan
+      - action: lock.lock
+        target:
+          entity_id: lock.front_door
+
+  # ---- Door ----
+  # Locking is safe to do straight away. Unlocking is only offered on the
+  # dashboard behind a confirmation prompt (see the Door view).
+  door_lock:
+    alias: Lock front door
+    sequence:
+      - action: lock.lock
+        target:
+          entity_id: lock.front_door

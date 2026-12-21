@@ -1,0 +1,35 @@
+# Home Control Access: high-contrast theme for switch, eye-gaze and low-vision use.
+#
+# Install: copy this file to <config>/themes/, then add to configuration.yaml:
+#   frontend:
+#     themes: !include_dir_merge_named themes
+# Pick "switch_gaze" in your profile (Profile > Theme).
+#
+# Colours are high contrast (white on near-black, with a yellow focus accent).
+# Border and radius make targets easy to see. Text size: use the phone's or
+# browser's large-text setting; this theme does not change font sizes.
+# Variable names follow current Home Assistant themes. If a name has no effect
+# on your version, the default is used, so nothing breaks.
+
+switch_gaze:
+  primary-color: "#0b5cad"
+  accent-color: "#ffd21f"
+  primary-background-color: "#000000"
+  secondary-background-color: "#000000"
+  card-background-color: "#121212"
+  primary-text-color: "#ffffff"
+  secondary-text-color: "#f2f2f2"
+  text-primary-color: "#ffffff"
+  disabled-text-color: "#bdbdbd"
+  divider-color: "#ffffff"
+  paper-item-icon-color: "#ffffff"
+  state-icon-color: "#ffffff"
+  state-icon-unavailable-color: "#bdbdbd"
+  ha-card-border-width: "4px"
+  ha-card-border-color: "#ffffff"
+  ha-card-border-radius: "16px"
+  ha-card-box-shadow: "none"
+  app-header-background-color: "#000000"
+  app-header-text-color: "#ffffff"
+  error-color: "#ff6b6b"
+  success-color: "#5cff8a"
