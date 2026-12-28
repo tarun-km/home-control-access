@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http: https:; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#e8ebec">
+  <title>Home Control</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header id="top">
+    <div class="titles">
+      <p id="where"></p>
+      <h1 id="title" tabindex="-1"></h1>
+      <p id="note"></p>
+    </div>
+    <div id="tools"></div>
+  </header>
+  <main id="main" aria-labelledby="title">
+    <div id="choices"></div>
+    <div id="setup" hidden></div>
+  </main>
+  <footer>
+    <p id="status" role="status"></p>
+    <p id="hint"></p>
+  </footer>
+</body>
+</html>

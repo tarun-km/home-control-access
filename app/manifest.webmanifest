@@ -1,0 +1,10 @@
+{
+  "name": "Home Control Access",
+  "short_name": "Home Control",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#e8ebec",
+  "theme_color": "#e8ebec",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
