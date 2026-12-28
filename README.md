@@ -4,7 +4,83 @@
 
 Part of the **[Open-Source Arena](https://github.com/tarun-km/opensource-arena)**: free, open-source tools that help disabled people live independently. Read [why this exists](ABOUT.md).
 
-Status: **Upstream contribution**: the right move is improving existing open-source projects rather than starting from scratch.
+Status: **MVP on branch `mvp-v1`**. It works in a browser with a made-up home. It has **not** been tested with disabled people, on a real Home Assistant, or with real devices. Do not rely on it yet.
+
+It adds an accessible screen on top of [Home Assistant](https://www.home-assistant.io/); it does not replace it.
+
+| Home | Scanning with one switch | Asking before unlocking |
+|---|---|---|
+| ![Home screen with six large buttons: lights, fan and cooling, TV, door, routines and menu](docs/screenshots/home.png) | ![The same screen on a tablet, with the fan button marked in black and a bar showing the time left](docs/screenshots/scanning.png) | ![The question Unlock Front door, with No above Yes](docs/screenshots/confirm.png) |
+
+## Run the MVP
+
+You need [Node.js](https://nodejs.org) 20 or newer. The app itself has no dependencies.
+
+```sh
+git clone -b mvp-v1 https://github.com/tarun-km/home-control-access.git
+cd home-control-access
+npm start
+```
+
+Open <http://localhost:4173>. You start in a **practice home** with made-up lights, a fan, an air conditioner, a TV, a door and two routines.
+
+**Try each way of pressing:** Menu, Settings, How I press.
+
+| Way | How it works |
+|---|---|
+| Touch or keyboard | Touch, or Tab and Enter. Works with screen readers |
+| One switch | Buttons are marked in turn. Press Space, Enter, or touch anywhere |
+| Two switches | Tab or an arrow key moves. Space or Enter presses |
+| Look and stay | Rest the pointer on a button. For eye trackers and head mice that move the mouse pointer |
+
+To leave scanning, hold the black button at the top for 3 seconds, or press Escape.
+
+**Try connecting a home without having one:** run `npm run mock-ha` in a second window. In the app choose Menu, Connect my home. The address is `http://localhost:8124` and the access key is `practice-key`.
+
+**Connect a real Home Assistant:** follow the [setup guide](ha/SETUP.md).
+
+**Run the tests:**
+
+```sh
+npm test                 # core logic, no browser needed
+npm install && npm run e2e   # the whole app in Google Chrome, about 30 seconds
+```
+
+`npm run e2e` also retakes the screenshots.
+
+### What works, what is mock, what is not built
+
+**Works, checked by automated tests in Chrome:**
+
+- Lights and plugs, fan speed, air conditioner, TV, door and routines, with at most six buttons on a screen
+- All four ways of pressing, scan speed, dwell time, and ignoring repeated presses
+- Asking first before unlocking, opening, closing a gate, or running a routine
+- Saying what really happened: "on" only when the device reports it, "sent" for infrared, and a clear message when the home does not answer
+- Light, dark and high-contrast looks, and text up to 150%. No automated WCAG 2.2 AA failures found (axe). Automated checks find only some problems
+- Opening without a network after the first visit
+
+**Mock, or tested only against something made up:**
+
+- The practice home is not connected to anything
+- The Home Assistant connection and TV remote teaching were tested only against the pretend server in `scripts/mock-ha.mjs`
+- Personal voice was tested only with computer-made tones, never with a person's speech. How well it understands anyone is **unknown**
+- Hindi and Tamil text is **DRAFT**, machine-written, and needs native speakers to check it
+
+**Not tested:** real switches, eye trackers, TalkBack, VoiceOver or NVDA, real phones, infrared blasters, or locks.
+
+**Not built yet:** brightness, curtains with a stop button, setup backup, listening without pressing a button, more languages, and an Android app. See the [ranked list](docs/mvp/03-solution.md).
+
+### Good to know
+
+- **The microphone needs a secure page**: `localhost` or `https`. On a plain `http` home address, everything except personal voice works.
+- **The access key is stored in the browser on that device.** Use a separate Home Assistant user without administrator rights.
+- If the Wi-Fi, the hub or the power fails, the app cannot control anything. Keep a key and ordinary switches within a helper's reach. This is not a way to call for help.
+
+### How it was thought through
+
+[1. Problem](docs/mvp/01-problem.md) · [2. What exists](docs/mvp/02-landscape.md) · [3. Solution](docs/mvp/03-solution.md) · [4. Build notes](docs/mvp/04-build.md) · [5. Design](docs/mvp/05-design.md)
+
+More screens: [lights](docs/screenshots/lights.png) · [TV](docs/screenshots/tv.png) · [settings](docs/screenshots/settings.png) · [how I press](docs/screenshots/how-i-press.png) · [teaching a phrase](docs/screenshots/teach.png) · [look and stay](docs/screenshots/dwell.png) · [connect my home](docs/screenshots/setup.png) · [home not answering](docs/screenshots/not-answering.png) · [Tamil, dark](docs/screenshots/home-tamil-dark.png) · [high contrast](docs/screenshots/high-contrast.png)
 
 ## At a glance
 
@@ -134,7 +210,7 @@ Everyone is welcome: fork this repo, create your own branch, and send a pull req
 
 ## Disclaimer
 
-This project is at the research and design stage. The problem statements were researched with AI-assisted web research; unsourced entries and verdicts about existing tools are researcher judgement and may be wrong. It is not a medical device or an emergency service, and nothing here should be relied on for health or safety until it has been tested with real users and qualified professionals. Product names mentioned belong to their owners. Full disclaimer: [ABOUT.md](ABOUT.md#disclaimer-these-projects-belong-to-everyone).
+This project is an early prototype. The problem statements were researched with AI-assisted web research; unsourced entries and verdicts about existing tools are researcher judgement and may be wrong. It is not a medical device or an emergency service, and nothing here should be relied on for health or safety until it has been tested with real users and qualified professionals. Product names mentioned belong to their owners. Full disclaimer: [ABOUT.md](ABOUT.md#disclaimer-these-projects-belong-to-everyone).
 
 ## Licence
 
