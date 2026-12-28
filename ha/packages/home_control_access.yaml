@@ -6,7 +6,7 @@
 #
 # The entity IDs below (light.living_room, fan.bedroom_fan, lock.front_door,
 # remote.broadlink_ir, ...) are EXAMPLES. Rename them to match your devices,
-# or follow docs/SETUP.md. Remote commands ("power", "volume_up", ...) must be
+# or follow ha/SETUP.md. Remote commands ("power", "volume_up", ...) must be
 # learned from your own TV remote first.
 
 script:
@@ -37,8 +37,8 @@ script:
           percentage: 100
 
   # ---- TV through an IR blaster (Broadlink) ----
-  # Each script sends one learned IR command. Commands are only sent, never
-  # toggled by state, so a missed press cannot leave the TV in an unknown state.
+  # Each script sends one learned IR command. The TV cannot report back, so
+  # Home Assistant does not know whether the command arrived.
   tv_power:
     alias: TV power
     sequence:

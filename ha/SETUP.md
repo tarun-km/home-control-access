@@ -1,5 +1,32 @@
 # Setup guide for carers
 
+There are two ways to use Home Control Access with Home Assistant:
+
+- **A. The app** (recommended): scanning, look-and-stay, personal voice, and no file editing beyond one copy.
+- **B. A plain Home Assistant dashboard**: big buttons only. Use it if you already have a scanning tool such as Android Switch Access.
+
+Neither has been tested on a real Home Assistant yet. Please tell us what goes wrong.
+
+## A. The app
+
+1. In Home Assistant, add your devices and check that each one works from the normal dashboard.
+2. Copy this project's `app` folder to `config/www/home-control` on the Home Assistant machine. If you had to create the `www` folder, restart Home Assistant.
+3. Create a new user for the person, **without** administrator rights. Sign in as that user, open the profile page, then Security, and create a **long-lived access token**. This is the access key. Treat it like a house key.
+4. On the person's phone or tablet, open `http://<your Home Assistant address>:8123/local/home-control/index.html`.
+5. Choose Menu, then Connect my home. The address is filled in for you. Paste the access key and press Find devices.
+6. Choose where each device goes. **Put anything that opens a door under Door**, even a plain switch, so it always asks first.
+7. If you have an infrared blaster, press each Learn button and then the same button on the real remote.
+8. Press Save. Then choose Menu, Settings, How I press, and set the timing **with the person**.
+
+Good to know:
+
+- Files in the `www` folder can be opened by anyone on your network without signing in. The app contains no keys or personal data. The access key is saved only in the browser where you typed it.
+- If you host the app somewhere else, add its address under "CORS allowed origins" in Home Assistant (Settings, System, Network).
+- Personal voice needs an `https` address, because browsers do not allow the microphone on plain `http`.
+- To remove access, delete the token in Home Assistant.
+
+## B. The plain dashboard
+
 This guide sets up the Home Control Access v1 slice on Home Assistant: a big-button dashboard for lights, a fan, a TV and the front door, controlled by switch, eye gaze or a single button. Aim: one family member, under 2 hours.
 
 Everything runs on your own network (LAN). No cloud account is needed for the dashboard itself.
@@ -22,7 +49,7 @@ Everything runs on your own network (LAN). No cloud account is needed for the da
      packages: !include_dir_named packages
    ```
 
-3. Check the configuration (Settings > System > Repairs, or Developer tools > YAML > Check configuration), then restart Home Assistant.
+3. Check the configuration (Developer tools > YAML > Check configuration), then restart Home Assistant.
 
 ## Step 2: Rename the example entities
 
